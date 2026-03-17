@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tatenda Alistair Gonzo - Data Analysis Skills</title>
+    <link rel="icon" type="image/jpeg" href="tad.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+    body { font-family: 'Roboto', sans-serif; margin: 0; padding: 0; background-color: #e0f7fa; }
+    header { position: relative; overflow: hidden; }
+    header video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+    img { border-radius: 50%; width: 150px; height: 150px; }
+    h1 { color: #03a9f4; font-size: 2.5em; margin: 10px 0; }
+    h2 { color: #03a9f4; font-size: 2em; margin: 10px 0; }
+    h3 { color: #03a9f4; font-size: 1.5em; margin: 10px 0; }
+    p { line-height: 1.6; color: #555; }
+    article { padding: 20px; }
+    .card { margin: 20px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); max-width: 600px; transition: transform 0.3s; }
+    .card:hover { transform: scale(1.02); }
+    .download-btn { display: inline-block; padding: 10px 20px; background-color: #03a9f4; color: white; text-decoration: none; border-radius: 5px; transition: background-color 0.3s, transform 0.3s; font-size: 1.2em; }
+    .download-btn:hover { background-color: #0288d1; transform: translateY(-2px); }
+    footer { text-align: center; margin-top: 20px; }
+</style>
+</head>
+<body>
+    <header style="position: relative; overflow: hidden;">
+    <video autoplay muted loop style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
+        <source src="Animato.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+   <center> <img src="tad.jpeg" alt="Tatenda Alistair Gonzo" style="border-radius: 50%; width: 150px; height: 150px;">
+    <h1 style="color: white; font-size: 2.5em;">The High Stakes of Hollywood</h1>
+    <h2 style="color: #e1f5fe; font-size: 1.5em;">By Tatenda Alistair Gonzo</h2>
+</center> 
+</header>
+    <article style="text-align: center;">
+    <div style="margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+        <h2 style="color: #03a9f4;">Introduction</h2>
+        <p>In the world of cinema, we often hear about "blockbusters"—films with astronomical production costs that aim to take over the global box office. But as a data analyst, I wanted to go beyond the marketing hype and look at the hard numbers. I recently conducted a comprehensive study of a movie database to determine if spending more money actually results in a bigger payday, or if the industry is chasing a diminishing return.</p>
+        <h3>The Scope of the Study</h3>
+        <p>The foundation of my analysis is a dataset comprising 4,535 movies. To ensure the integrity of my financial insights, I began by cleaning the data and categorizing the films based on their fiscal transparency:</p>
+        <p><strong>Movies with a Budget:</strong> Out of the total dataset, I identified 3,420 movies that provided clear production budget figures. These films formed the core of my financial performance analysis.</p>
+        <p><strong>Movies without a Budget:</strong> I isolated 1,115 movies where the budget was either unrecorded or listed as zero. By separating these during the cleaning process, I was able to prevent skewed averages and ensure that my Return on Investment (ROI) calculations remained accurate.</p>
+        <h3>Why I Focused on Budget vs. Revenue</h3>
+        <p>The decision to focus my research on the relationship between production budgets and global revenue was driven by a fundamental business question: Is spending more a reliable predictor of earning more?</p>
+        <p>In the corporate world of film production, a high budget is often seen as a mark of quality or guaranteed success, but from an analytical perspective, it represents significant financial risk. By analyzing the delta between what it costs to produce a film and what it earns globally, I aimed to identify:</p>
+        <ul style="list-style-type: none; padding: 0;">
+            <li><strong>Profitability Thresholds:</strong> At what point does a massive investment become a liability rather than an asset?</li>
+            <li><strong>Market Efficiency:</strong> Which franchises or genres are the most "efficient"—generating the highest revenue relative to their production costs?</li>
+            <li><strong>Risk Mitigation:</strong> Spotting the "outliers"—those films that spent hundreds of millions but failed to reach their break-even point.</li>
+        </ul>
+        <p>By narrowing my focus to these metrics, I’ve moved beyond simple popularity scores to understand the true economic sustainability of the stories we see on screen.</p>
+    </div>
+    <div style="margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+        <h2 style="color: #03a9f4;">1. The Big Spenders: Hollywood’s Most Expensive Bets</h2>
+        <p>When we look at the Top Ten Expensive Movies, the sheer scale of investment is staggering. Leading the pack is <strong>Pirates of the Caribbean: On Stranger Tides</strong>, with a massive budget of $380,000,000.</p>
+        <p>Other notable mentions include:</p>
+        <ul style="list-style-type: none; padding: 0;">
+            <li>Avengers: Age of Ultron: $280M</li>
+            <li>Superman Returns: $270M</li>
+            <li>John Carter: $260M</li>
+        </ul>
+        <p>While these films are technical marvels, the data shows that a high budget is a double-edged sword. While Pirates and Avengers performed well, films like John Carter (which only brought in $284M) show how quickly a massive investment can turn into a financial headache when marketing and distribution costs are factored in.</p>
+    </div>
+    <div style="margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+        <h2 style="color: #03a9f4;">2. The Gold Mines: Where the Real Money Lives</h2>
+        <p>Turning our attention to the 10 Most Revenue-Generating Movies, we see a different list. Interestingly, the most expensive movie (Pirates) isn't at the top of the revenue chart. That honor belongs to:</p>
+        <ul style="list-style-type: none; padding: 0;">
+            <li>Avatar: Generating a mind-blowing $2.78 Billion on a $237M budget.</li>
+            <li>Star Wars: The Force Awakens: $2.06 Billion.</li>
+            <li>The Avengers: $1.51 Billion.</li>
+        </ul>
+    </div>
+    <div style="margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+        <h2 style="color: #03a9f4;">3. The Verdict: Efficiency vs. Excess</h2>
+        <p>The data reveals a critical insight: Spending more doesn’t always mean earning more. Through my analysis, I found that the "sweet spot" for maximum return on investment often lies in established franchises (like The Avengers or Furious 7) where the brand power does more heavy lifting than the production budget alone. Conversely, original or rebooted IPs like The Lone Ranger (Budget: $255M | Revenue: $89M) serve as a cautionary tale for studios.</p>
+    </div>
+    <div style="margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+        <h2 style="color: #03a9f4;">Final Thoughts</h2>
+        <p>As we look at these figures, it’s clear that data is the secret weapon for modern studios. By analyzing historical performance, budget-to-revenue ratios, and audience popularity scores, we can better predict which "expensive" movies are worth the risk and which are likely to sink.</p>
+        <p>In the film industry, as in data analysis, the story isn't just in the numbers it’s in what the numbers tell us about human behavior and the value of a great story.</p>
+    </div>
+            <p>In the film industry, data analysis wise the story isn't just in the numbers it’s in what the numbers tell us about human behavior and the value of a great story.</p>
+        </div>
+    </article>
+    <footer>
+        <a href="#" class="download-btn" onclick="downloadExcel()">Download Excel File</a>
+    </footer>
+    <script>
+        function downloadExcel() {
+            const link = document.createElement('a');
+            link.href = 'Movies_data Project (Tatenda Alistair Gonzo).xlsx'; // Adjust the path accordingly
+            link.download = 'data_analysis_portfolio.xlsx';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
