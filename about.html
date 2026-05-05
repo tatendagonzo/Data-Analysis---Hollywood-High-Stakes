@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Tatenda Alistair Gonzo</title>
+    <link rel="icon" type="image/jpeg" href="tad.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; overflow-x: hidden; }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(20px); background: rgba(15, 23, 42, 0.7); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .nav-logo { font-weight: 700; font-size: 1.25rem; color: #fff; text-decoration: none; letter-spacing: -0.5px; }
+        .nav-logo span { background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
+
+        /* Page Header */
+        .page-header { padding: 8rem 2rem 4rem; text-align: center; position: relative; }
+        .page-header::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(129, 140, 248, 0.08) 0%, transparent 70%); pointer-events: none; }
+        .page-header img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(129, 140, 248, 0.3); margin-bottom: 2rem; box-shadow: 0 0 50px rgba(129, 140, 248, 0.12); }
+        .page-header h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 1rem; }
+        .page-header h1 .gradient { background: linear-gradient(135deg, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .page-header p { color: #94a3b8; font-size: 1.15rem; max-width: 550px; margin: 0 auto; line-height: 1.7; }
+
+        /* Content */
+        .content { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 5rem; }
+        .content-block { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 2.5rem; margin-bottom: 2rem; }
+        .content-block h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: #f1f5f9; }
+        .content-block p { color: #94a3b8; font-size: 1rem; line-height: 1.8; margin-bottom: 1rem; }
+        .content-block p:last-child { margin-bottom: 0; }
+
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .skill-tag { background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.15); border-radius: 12px; padding: 1rem 1.25rem; text-align: center; font-weight: 500; font-size: 0.95rem; color: #e2e8f0; transition: all 0.3s; }
+        .skill-tag:hover { background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.3); transform: translateY(-2px); }
+
+        .interests-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+        .interest-card { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 1.5rem; transition: all 0.3s; }
+        .interest-card:hover { border-color: rgba(129, 140, 248, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+        .interest-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(129,140,248,0.15)); font-size: 1.4rem; margin-bottom: 0.9rem; }
+        .interest-card h3 { font-size: 1.1rem; font-weight: 600; color: #f1f5f9; margin-bottom: 0.5rem; }
+        .interest-card p { color: #94a3b8; font-size: 0.95rem; line-height: 1.65; margin: 0; }
+
+        .contact-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1rem; }
+        .contact-item { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 1.25rem; background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.1); border-radius: 12px; transition: all 0.3s; }
+        .contact-item:hover { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.25); transform: translateX(4px); }
+        .contact-icon { font-size: 1.5rem; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(129, 140, 248, 0.12); border-radius: 10px; flex-shrink: 0; }
+        .contact-label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; margin-bottom: 0.2rem; }
+        .contact-value { font-size: 1rem; color: #e2e8f0; }
+        .contact-value a { color: #93c5fd; text-decoration: none; transition: color 0.3s; }
+        .contact-value a:hover { color: #bfdbfe; text-decoration: underline; }
+
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; border-radius: 12px; font-size: 1rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; }
+        .btn-primary { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #fff; box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(56, 189, 248, 0.4); }
+
+        /* Footer */
+        footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: #64748b; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            nav { padding: 1rem 1.25rem; }
+            .nav-links { gap: 1.25rem; }
+            .page-header { padding: 7rem 1.5rem 3rem; }
+            .content { padding: 2rem 1.5rem 4rem; }
+            .content-block { padding: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">Tatenda<span>.</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+    </ul>
+</nav>
+
+<section class="page-header">
+    <img src="tad.jpeg" alt="Tatenda Alistair Gonzo">
+    <h1>About <span class="gradient">Tatenda</span></h1>
+    <p>Recent graduate and data analyst with a passion for turning raw data into meaningful insights — and a creative streak that spills into web design, travel, and music.</p>
+</section>
+
+<div class="content">
+    <div class="content-block">
+        <h2>Who I Am</h2>
+        <p>I'm Tatenda Alistair Gonzo — a recent graduate and data analyst who believes that behind every dataset lies a story waiting to be uncovered. Fresh out of university and full of momentum, I approach data with curiosity and rigor, combining analytical thinking with clear communication to make complex information accessible and actionable.</p>
+        <p>My work focuses on extracting insights from data that drive smarter decisions. Whether it's analyzing financial trends in the film industry or exploring patterns in business data, I aim to bridge the gap between numbers and narrative.</p>
+        <p>Outside of analytics, I'm a self-taught web design enthusiast — I love the challenge of shaping ideas into clean, expressive layouts, and I treat every personal project as a chance to learn something new.</p>
+    </div>
+
+    <div class="content-block">
+        <h2>What I Do</h2>
+        <p>I specialize in data analysis, visualization, and storytelling. My process involves cleaning and organizing raw datasets, performing exploratory and statistical analysis, and presenting findings in a way that resonates with both technical and non-technical audiences.</p>
+        <p>I enjoy tackling questions that matter — like whether Hollywood's biggest budget bets actually pay off, or how to identify the most efficient investments in any domain. I let the data lead the way.</p>
+    </div>
+
+    <div class="content-block">
+        <h2>Skills &amp; Tools</h2>
+        <div class="skills-grid">
+            <div class="skill-tag">Data Analysis</div>
+            <div class="skill-tag">Data Visualization</div>
+            <div class="skill-tag">Excel / Spreadsheets</div>
+            <div class="skill-tag">Statistical Analysis</div>
+            <div class="skill-tag">Data Cleaning</div>
+            <div class="skill-tag">Business Intelligence</div>
+            <div class="skill-tag">Report Writing</div>
+            <div class="skill-tag">Web Design</div>
+            <div class="skill-tag">Critical Thinking</div>
+        </div>
+    </div>
+
+    <div class="content-block">
+        <h2>Beyond the Data</h2>
+        <p>When I step away from the spreadsheets, I'm usually exploring one of three passions:</p>
+        <div class="interests-grid">
+            <div class="interest-card">
+                <span class="interest-icon">&#128187;</span>
+                <h3>Web Design</h3>
+                <p>Designing and building websites is more than a side interest — it's where creativity meets logic. I enjoy experimenting with layouts, typography, and color to bring ideas to life on the screen.</p>
+            </div>
+            <div class="interest-card">
+                <span class="interest-icon">&#9992;</span>
+                <h3>Travelling</h3>
+                <p>I love the rhythm of a new place — discovering different cultures, landscapes, and perspectives. Travelling keeps me curious and constantly reminds me how big the world really is.</p>
+            </div>
+            <div class="interest-card">
+                <span class="interest-icon">&#127925;</span>
+                <h3>Good Music</h3>
+                <p>I always have an ear out for good music. Whether it's a soulful melody or something fresh and unexpected, the right song has a way of turning any moment into something memorable.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-block">
+        <h2>Contact Me</h2>
+        <div class="contact-list">
+            <div class="contact-item">
+                <span class="contact-icon">&#9742;</span>
+                <div>
+                    <span class="contact-label">Phone</span>
+                    <span class="contact-value"><a href="tel:+27744330517">+27 74 433 0517</a> &nbsp;|&nbsp; <a href="tel:+263779194561">+263 77 919 4561</a></span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">&#9993;</span>
+                <div>
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value"><a href="mailto:tatendagonzo7@gmail.com">tatendagonzo7@gmail.com</a></span>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="contact-icon">&#128279;</span>
+                <div>
+                    <span class="contact-label">LinkedIn</span>
+                    <span class="contact-value"><a href="https://www.linkedin.com/in/tatendaalistairgonzo/" target="_blank" rel="noopener noreferrer">linkedin.com/in/tatendaalistairgonzo</a></span>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="blog.html" class="btn btn-primary">Read the Blog &rarr;</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Tatenda Alistair Gonzo. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
