@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Tatenda Alistair Gonzo</title>
+    <link rel="icon" type="image/jpeg" href="tad.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; overflow-x: hidden; }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(20px); background: rgba(15, 23, 42, 0.7); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .nav-logo { font-weight: 700; font-size: 1.25rem; color: #fff; text-decoration: none; letter-spacing: -0.5px; }
+        .nav-logo span { background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: #94a3b8; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
+
+        /* Page Header */
+        .page-header { padding: 8rem 2rem 3rem; text-align: center; position: relative; }
+        .page-header::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, transparent 70%); pointer-events: none; }
+        .page-header h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 0.75rem; }
+        .page-header h1 .gradient { background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .page-header p { color: #94a3b8; font-size: 1.1rem; }
+
+        /* Article */
+        .article { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 5rem; }
+        .article-header { margin-bottom: 3rem; }
+        .article-header .tag { display: inline-block; background: rgba(56, 189, 248, 0.1); color: #38bdf8; padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.25rem; }
+        .article-header h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 0.75rem; color: #f1f5f9; }
+        .article-header .meta { color: #64748b; font-size: 0.9rem; }
+        .article-header .meta strong { color: #94a3b8; }
+
+        .article-section { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 2.5rem; margin-bottom: 1.5rem; }
+        .article-section h3 { font-size: 1.4rem; font-weight: 700; color: #f1f5f9; margin-bottom: 1rem; }
+        .article-section h4 { font-size: 1.1rem; font-weight: 600; color: #e2e8f0; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+        .article-section p { color: #94a3b8; font-size: 1rem; line-height: 1.8; margin-bottom: 1rem; }
+        .article-section p:last-child { margin-bottom: 0; }
+        .article-section ul { list-style: none; padding: 0; margin: 1rem 0; }
+        .article-section ul li { color: #94a3b8; line-height: 1.8; padding: 0.4rem 0 0.4rem 1.5rem; position: relative; }
+        .article-section ul li::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; }
+        .article-section strong { color: #e2e8f0; }
+
+        .highlight-box { background: rgba(56, 189, 248, 0.05); border-left: 3px solid #38bdf8; padding: 1.25rem 1.5rem; border-radius: 0 12px 12px 0; margin: 1.5rem 0; }
+        .highlight-box p { color: #94a3b8; margin: 0; }
+
+        .download-section { text-align: center; margin-top: 2rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; border-radius: 12px; font-size: 1rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; }
+        .btn-primary { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #fff; box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(56, 189, 248, 0.4); }
+
+        /* Footer */
+        footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid rgba(255,255,255,0.05); color: #64748b; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            nav { padding: 1rem 1.25rem; }
+            .nav-links { gap: 1.25rem; }
+            .page-header { padding: 7rem 1.5rem 2rem; }
+            .article { padding: 2rem 1.5rem 4rem; }
+            .article-section { padding: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-logo">Tatenda<span>.</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+    </ul>
+</nav>
+
+<section class="page-header">
+    <h1>The <span class="gradient">Blog</span></h1>
+    <p>Data-driven stories and analytical deep-dives</p>
+</section>
+
+<article class="article">
+    <div class="article-header">
+        <span class="tag">Data Analysis</span>
+        <h2>The High Stakes of Hollywood</h2>
+        <p class="meta">By <strong>Tatenda Alistair Gonzo</strong></p>
+    </div>
+
+    <div class="article-section">
+        <h3>Introduction</h3>
+        <p>In the world of cinema, we often hear about "blockbusters" — films with astronomical production costs that aim to take over the global box office. But as a data analyst, I wanted to go beyond the marketing hype and look at the hard numbers. I recently conducted a comprehensive study of a movie database to determine if spending more money actually results in a bigger payday, or if the industry is chasing a diminishing return.</p>
+    </div>
+
+    <div class="article-section">
+        <h3>The Scope of the Study</h3>
+        <p>The foundation of my analysis is a dataset comprising <strong>4,535 movies</strong>. To ensure the integrity of my financial insights, I began by cleaning the data and categorizing the films based on their fiscal transparency:</p>
+        <ul>
+            <li><strong>Movies with a Budget:</strong> Out of the total dataset, I identified 3,420 movies that provided clear production budget figures. These films formed the core of my financial performance analysis.</li>
+            <li><strong>Movies without a Budget:</strong> I isolated 1,115 movies where the budget was either unrecorded or listed as zero. By separating these during the cleaning process, I was able to prevent skewed averages and ensure that my Return on Investment (ROI) calculations remained accurate.</li>
+        </ul>
+
+        <h4>Why I Focused on Budget vs. Revenue</h4>
+        <p>The decision to focus my research on the relationship between production budgets and global revenue was driven by a fundamental business question: <strong>Is spending more a reliable predictor of earning more?</strong></p>
+        <p>In the corporate world of film production, a high budget is often seen as a mark of quality or guaranteed success, but from an analytical perspective, it represents significant financial risk. By analyzing the delta between what it costs to produce a film and what it earns globally, I aimed to identify:</p>
+        <ul>
+            <li><strong>Profitability Thresholds:</strong> At what point does a massive investment become a liability rather than an asset?</li>
+            <li><strong>Market Efficiency:</strong> Which franchises or genres are the most "efficient" — generating the highest revenue relative to their production costs?</li>
+            <li><strong>Risk Mitigation:</strong> Spotting the "outliers" — those films that spent hundreds of millions but failed to reach their break-even point.</li>
+        </ul>
+        <div class="highlight-box">
+            <p>By narrowing my focus to these metrics, I've moved beyond simple popularity scores to understand the true economic sustainability of the stories we see on screen.</p>
+        </div>
+    </div>
+
+    <div class="article-section">
+        <h3>1. The Big Spenders: Hollywood's Most Expensive Bets</h3>
+        <p>When we look at the Top Ten Expensive Movies, the sheer scale of investment is staggering. Leading the pack is <strong>Pirates of the Caribbean: On Stranger Tides</strong>, with a massive budget of <strong>$380,000,000</strong>.</p>
+        <p>Other notable mentions include:</p>
+        <ul>
+            <li>Avengers: Age of Ultron — $280M</li>
+            <li>Superman Returns — $270M</li>
+            <li>John Carter — $260M</li>
+        </ul>
+        <p>While these films are technical marvels, the data shows that a high budget is a double-edged sword. While Pirates and Avengers performed well, films like <strong>John Carter</strong> (which only brought in $284M) show how quickly a massive investment can turn into a financial headache when marketing and distribution costs are factored in.</p>
+    </div>
+
+    <div class="article-section">
+        <h3>2. The Gold Mines: Where the Real Money Lives</h3>
+        <p>Turning our attention to the 10 Most Revenue-Generating Movies, we see a different list. Interestingly, the most expensive movie (Pirates) isn't at the top of the revenue chart. That honor belongs to:</p>
+        <ul>
+            <li><strong>Avatar:</strong> Generating a mind-blowing $2.78 Billion on a $237M budget.</li>
+            <li><strong>Star Wars: The Force Awakens:</strong> $2.06 Billion.</li>
+            <li><strong>The Avengers:</strong> $1.51 Billion.</li>
+        </ul>
+    </div>
+
+    <div class="article-section">
+        <h3>3. The Verdict: Efficiency vs. Excess</h3>
+        <p>The data reveals a critical insight: <strong>Spending more doesn't always mean earning more.</strong> Through my analysis, I found that the "sweet spot" for maximum return on investment often lies in established franchises (like The Avengers or Furious 7) where the brand power does more heavy lifting than the production budget alone.</p>
+        <p>Conversely, original or rebooted IPs like <strong>The Lone Ranger</strong> (Budget: $255M | Revenue: $89M) serve as a cautionary tale for studios.</p>
+    </div>
+
+    <div class="article-section">
+        <h3>Final Thoughts</h3>
+        <p>As we look at these figures, it's clear that data is the secret weapon for modern studios. By analyzing historical performance, budget-to-revenue ratios, and audience popularity scores, we can better predict which "expensive" movies are worth the risk and which are likely to sink.</p>
+        <div class="highlight-box">
+            <p>In the film industry, as in data analysis, the story isn't just in the numbers — it's in what the numbers tell us about human behavior and the value of a great story.</p>
+        </div>
+    </div>
+
+    <div class="download-section">
+        <a href="#" class="btn btn-primary" onclick="downloadExcel(); return false;">Download Dataset (Excel)</a>
+    </div>
+</article>
+
+<footer>
+    <p>&copy; 2026 Tatenda Alistair Gonzo. All rights reserved.</p>
+</footer>
+
+<script>
+    function downloadExcel() {
+        const link = document.createElement('a');
+        link.href = 'Movies_data Project (Tatenda Alistair Gonzo).xlsx';
+        link.download = 'data_analysis_portfolio.xlsx';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+</body>
+</html>
