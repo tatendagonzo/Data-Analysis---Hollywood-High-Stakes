@@ -3,99 +3,1439 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tatenda Alistair Gonzo - Data Analysis Skills</title>
+    <title>Tatenda Alistair Gonzo — SAP Fiori Developer &amp; Administrator</title>
+    <meta name="description" content="SAP Certified Business Technology Platform professional specialising in SAP Fiori Development, Administration, and enterprise data analytics.">
     <link rel="icon" type="image/jpeg" href="tad.jpeg">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-    body { font-family: 'Roboto', sans-serif; margin: 0; padding: 0; background-color: #e0f7fa; }
-    header { position: relative; overflow: hidden; }
-    header video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
-    img { border-radius: 50%; width: 150px; height: 150px; }
-    h1 { color: #03a9f4; font-size: 2.5em; margin: 10px 0; }
-    h2 { color: #03a9f4; font-size: 2em; margin: 10px 0; }
-    h3 { color: #03a9f4; font-size: 1.5em; margin: 10px 0; }
-    p { line-height: 1.6; color: #555; }
-    article { padding: 20px; }
-    .card { margin: 20px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); max-width: 600px; transition: transform 0.3s; }
-    .card:hover { transform: scale(1.02); }
-    .download-btn { display: inline-block; padding: 10px 20px; background-color: #03a9f4; color: white; text-decoration: none; border-radius: 5px; transition: background-color 0.3s, transform 0.3s; font-size: 1.2em; }
-    .download-btn:hover { background-color: #0288d1; transform: translateY(-2px); }
-    footer { text-align: center; margin-top: 20px; }
-</style>
+        /* ─── Design Tokens ─────────────────────────────────────── */
+        :root {
+            --sap-blue:       #0070f2;
+            --sap-blue-dk:    #0057c1;
+            --sap-blue-lt:    #4da6ff;
+            --navy:           #060e1c;
+            --navy-mid:       #0b1e36;
+            --navy-lt:        #112543;
+            --gold:           #e09020;
+            --gold-lt:        #f0c060;
+            --white:          #eef2f8;
+            --text-primary:   #dce6f0;
+            --text-secondary: #7b96b0;
+            --card-bg:        rgba(11,30,54,0.82);
+            --card-border:    rgba(0,112,242,0.18);
+            --radius:         12px;
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--navy);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* ─── HERO ──────────────────────────────────────────────── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 2rem 1.5rem 5rem;
+        }
+
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(175deg,
+                    rgba(6,14,28,0.91) 0%,
+                    rgba(0,60,140,0.52) 55%,
+                    rgba(6,14,28,0.95) 100%
+                );
+            z-index: 1;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background-image:
+                linear-gradient(rgba(0,112,242,0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,112,242,0.055) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 860px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        /* SAP Fiori logo bar */
+        .hero-brandbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            margin-bottom: 2.25rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.1s forwards;
+        }
+
+        .hero-brandbar .sap-logo-wrap {
+            background: rgba(255,255,255,0.96);
+            border-radius: 8px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        .hero-brandbar .sap-logo-wrap img {
+            height: 40px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Profile ring */
+        .profile-ring {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.2s forwards;
+        }
+
+        .profile-ring::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--sap-blue) 0deg,
+                var(--gold) 120deg,
+                var(--sap-blue-lt) 240deg,
+                var(--sap-blue) 360deg
+            );
+            animation: spinBorder 5s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes spinBorder {
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-ring img {
+            position: relative;
+            z-index: 1;
+            width: 116px;
+            height: 116px;
+            border-radius: 50%;
+            border: 4px solid var(--navy);
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Hero text */
+        .hero-eyebrow {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--sap-blue-lt);
+            margin-bottom: 0.6rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.35s forwards;
+        }
+
+        .hero-name {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.2rem, 5.5vw, 4.6rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.06;
+            color: var(--white);
+            margin-bottom: 0.55rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.5s forwards;
+        }
+
+        .hero-role {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1rem, 2.2vw, 1.5rem);
+            font-weight: 600;
+            color: var(--sap-blue-lt);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.65s forwards;
+        }
+
+        .cert-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 100%);
+            color: var(--navy);
+            font-family: 'Syne', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 24px rgba(224,144,32,0.3);
+            opacity: 0;
+            animation: fadeUp 0.7s 0.8s forwards;
+        }
+
+        .cert-pill svg { width:13px; height:13px; flex-shrink:0; }
+
+        .hero-cta {
+            display: flex;
+            gap: 0.85rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.7s 0.95s forwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.9rem;
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--sap-blue);
+            color: #fff;
+            border: 2px solid var(--sap-blue);
+        }
+        .btn-primary:hover {
+            background: var(--sap-blue-dk);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(0,112,242,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.22);
+        }
+        .btn-outline:hover {
+            border-color: var(--sap-blue-lt);
+            color: var(--sap-blue-lt);
+            transform: translateY(-3px);
+        }
+
+        /* Scroll cue */
+        .scroll-cue {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 38px;
+            background: linear-gradient(to bottom, var(--sap-blue), transparent);
+            animation: pulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes pulse { 0%,100%{opacity:.25;} 50%{opacity:1;} }
+
+        /* ─── SHARED LAYOUT ─────────────────────────────────────── */
+        .container { max-width: 1160px; margin: 0 auto; }
+
+        section { padding: 6rem 1.5rem; }
+
+        .section-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--sap-blue-lt);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-heading {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.7rem, 3.8vw, 2.85rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 1.25rem;
+        }
+
+        .section-heading em {
+            font-style: normal;
+            color: var(--sap-blue-lt);
+        }
+
+        .section-body {
+            font-size: 1rem;
+            line-height: 1.82;
+            color: var(--text-secondary);
+        }
+
+        /* ─── CERTIFICATION BANNER ──────────────────────────────── */
+        .cert-banner {
+            background: linear-gradient(120deg, #08172c 0%, #0c2340 50%, #08172c 100%);
+            border-top: 1px solid rgba(224,144,32,0.28);
+            border-bottom: 1px solid rgba(224,144,32,0.28);
+            padding: 4.5rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-banner::before {
+            content: '';
+            position: absolute;
+            top: -80%;
+            left: -5%;
+            width: 45%;
+            height: 240%;
+            background: radial-gradient(ellipse, rgba(224,144,32,0.07) 0%, transparent 68%);
+            pointer-events: none;
+        }
+
+        .cert-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -60%;
+            right: -5%;
+            width: 40%;
+            height: 180%;
+            background: radial-gradient(ellipse, rgba(0,112,242,0.07) 0%, transparent 68%);
+            pointer-events: none;
+        }
+
+        .cert-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        /* Gold badge */
+        .cert-badge {
+            flex-shrink: 0;
+            width: 148px;
+            height: 148px;
+            position: relative;
+        }
+
+        .badge-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--gold)     0deg,
+                var(--gold-lt) 60deg,
+                var(--gold)    120deg,
+                #b07010       180deg,
+                var(--gold)    240deg,
+                var(--gold-lt) 300deg,
+                var(--gold)    360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 40px rgba(224,144,32,0.28);
+            animation: goldPulse 3.5s ease-in-out infinite;
+        }
+
+        @keyframes goldPulse {
+            0%,100%{ box-shadow: 0 0 28px rgba(224,144,32,0.25); }
+            50%{ box-shadow: 0 0 56px rgba(224,144,32,0.5); }
+        }
+
+        .badge-core {
+            width: 116px;
+            height: 116px;
+            border-radius: 50%;
+            background: #0a1e38;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 14px;
+            gap: 4px;
+        }
+
+        .badge-star-icon { color: var(--gold-lt); font-size: 1.4rem; line-height:1; }
+
+        .badge-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.42rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold-lt);
+            line-height: 1.45;
+        }
+
+        .cert-details .cert-kicker {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.6rem;
+        }
+
+        .cert-details h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.18;
+            margin-bottom: 0.75rem;
+        }
+
+        .cert-details h2 span { color: var(--gold-lt); }
+
+        .cert-details p {
+            font-size: 0.98rem;
+            line-height: 1.78;
+            color: var(--text-secondary);
+            max-width: 580px;
+        }
+
+        .cert-pillars {
+            display: flex;
+            gap: 1.75rem;
+            margin-top: 1.75rem;
+            flex-wrap: wrap;
+        }
+
+        .cert-pillar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .pillar-val {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--gold-lt);
+            line-height: 1;
+        }
+
+        .pillar-desc {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.04em;
+        }
+
+        /* ─── ABOUT ──────────────────────────────────────────────── */
+        .about-section { background: var(--navy-mid); }
+
+        .about-grid {
+            max-width: 1060px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.7fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-visual { position: relative; }
+
+        .photo-frame {
+            position: relative;
+            display: inline-block;
+        }
+
+        .photo-frame img.main-photo {
+            width: 280px;
+            height: 360px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo-border {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--sap-blue);
+            border-radius: var(--radius);
+            z-index: 1;
+            opacity: 0.45;
+        }
+
+        .fiori-badge {
+            position: absolute;
+            bottom: -18px;
+            right: -22px;
+            background: var(--navy);
+            border: 1.5px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 10px 14px;
+            z-index: 3;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+        }
+
+        .fiori-badge img {
+            height: 32px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .fiori-badge-fallback {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--sap-blue-lt);
+            letter-spacing: 0.08em;
+        }
+
+        .about-text { max-width: 520px; }
+
+        .about-text p + p { margin-top: 1rem; }
+
+        .tag-row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0,112,242,0.1);
+            border: 1px solid rgba(0,112,242,0.28);
+            border-radius: 2rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--sap-blue-lt);
+            letter-spacing: 0.03em;
+        }
+
+        /* ─── SKILLS ─────────────────────────────────────────────── */
+        .skills-section {
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skills-section::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 560px; height: 560px;
+            background: radial-gradient(ellipse, rgba(0,112,242,0.055) 0%, transparent 68%);
+            pointer-events: none;
+        }
+
+        .skills-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 1.85rem;
+            backdrop-filter: blur(14px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: var(--radius) var(--radius) 0 0;
+            opacity: 0;
+            transition: opacity 0.28s ease;
+        }
+
+        .skill-card.dev::after  { background: linear-gradient(90deg, var(--sap-blue), var(--sap-blue-lt)); }
+        .skill-card.adm::after  { background: linear-gradient(90deg, var(--gold), var(--gold-lt)); }
+        .skill-card.btp::after  { background: linear-gradient(90deg, #22c55e, #86efac); }
+
+        .skill-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(0,112,242,0.45);
+            box-shadow: 0 22px 52px rgba(0,0,0,0.42);
+        }
+
+        .skill-card:hover::after { opacity: 1; }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.15rem;
+        }
+
+        .skill-icon.blue  { background: rgba(0,112,242,0.14); }
+        .skill-icon.gold  { background: rgba(224,144,32,0.14); }
+        .skill-icon.green { background: rgba(34,197,94,0.14); }
+
+        .skill-icon svg { width: 24px; height: 24px; }
+
+        .skill-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.35rem;
+        }
+
+        .skill-sub {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.03em;
+            margin-bottom: 1.15rem;
+        }
+
+        .skill-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .skill-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            font-size: 0.85rem;
+            color: rgba(220,230,240,0.82);
+            line-height: 1.45;
+        }
+
+        .skill-list li::before {
+            content: '';
+            display: block;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--sap-blue);
+            flex-shrink: 0;
+            margin-top: 0.42em;
+        }
+
+        .skill-card.adm .skill-list li::before { background: var(--gold); }
+        .skill-card.btp .skill-list li::before { background: #22c55e; }
+
+        /* ─── WORKFLOW ───────────────────────────────────────────── */
+        .workflow-section { background: var(--navy-mid); }
+
+        .workflow-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .workflow-points {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1.75rem;
+        }
+
+        .wf-point {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+        }
+
+        .wf-num {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(0,112,242,0.13);
+            border: 1px solid rgba(0,112,242,0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--sap-blue-lt);
+        }
+
+        .wf-body h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .wf-body p {
+            font-size: 0.85rem;
+            line-height: 1.68;
+            color: var(--text-secondary);
+        }
+
+        /* Flow diagram */
+        .flow-diagram {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.75rem;
+            backdrop-filter: blur(14px);
+        }
+
+        .flow-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--sap-blue-lt);
+            margin-bottom: 1.4rem;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.85rem 1rem;
+            border-radius: 9px;
+            background: rgba(0,112,242,0.055);
+            border: 1px solid rgba(0,112,242,0.12);
+            margin-bottom: 0.6rem;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+            cursor: default;
+        }
+
+        .flow-step:hover {
+            background: rgba(0,112,242,0.11);
+            border-color: rgba(0,112,242,0.32);
+            transform: translateX(6px);
+        }
+
+        .flow-step:last-of-type { margin-bottom: 0; }
+
+        .step-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--sap-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-icon.green { background: #16a34a; }
+        .step-icon svg { width: 17px; height: 17px; }
+
+        .step-text h5 {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.15rem;
+        }
+
+        .step-text span {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        .flow-arrow {
+            text-align: left;
+            padding-left: 1.4rem;
+            color: rgba(0,112,242,0.38);
+            font-size: 1rem;
+            line-height: 1;
+            margin: -0.2rem 0;
+        }
+
+        /* ─── PORTFOLIO ──────────────────────────────────────────── */
+        .portfolio-section { background: var(--navy); }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 1.25rem;
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .p-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            backdrop-filter: blur(14px);
+            transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+        }
+
+        .p-card:hover {
+            border-color: rgba(0,112,242,0.42);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.42);
+            transform: translateY(-5px);
+        }
+
+        .card-type {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: var(--sap-blue-lt);
+            margin-bottom: 0.85rem;
+        }
+
+        .p-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.28;
+            margin-bottom: 0.75rem;
+        }
+
+        .p-card > p {
+            font-size: 0.88rem;
+            line-height: 1.72;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .p-metrics {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .p-metric .m-val {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--sap-blue-lt);
+            line-height: 1;
+        }
+
+        .p-metric .m-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-top: 0.2rem;
+        }
+
+        .dl-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.68rem 1.4rem;
+            background: var(--sap-blue);
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
+            text-decoration: none;
+        }
+
+        .dl-btn:hover {
+            background: var(--sap-blue-dk);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(0,112,242,0.35);
+        }
+
+        .insights {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .insight {
+            padding: 0.8rem 1rem;
+            background: rgba(0,112,242,0.055);
+            border-left: 3px solid var(--sap-blue);
+            border-radius: 0 7px 7px 0;
+        }
+
+        .insight h5 {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.22rem;
+        }
+
+        .insight p {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ─── FOOTER ─────────────────────────────────────────────── */
+        footer {
+            background: #040a14;
+            border-top: 1px solid rgba(0,112,242,0.14);
+            padding: 2.5rem 1.5rem;
+        }
+
+        .footer-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .footer-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-name span { color: var(--sap-blue-lt); }
+
+        .footer-cert {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .footer-copy {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+        /* ─── SCROLL REVEAL ──────────────────────────────────────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeUp {
+            from { opacity:0; transform:translateY(22px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+
+        /* ─── RESPONSIVE ─────────────────────────────────────────── */
+        @media (max-width: 960px) {
+            .cert-inner        { grid-template-columns: 1fr; text-align:center; justify-items:center; }
+            .cert-pillars      { justify-content: center; }
+            .cert-details p    { margin-left: auto; margin-right: auto; }
+            .about-grid        { grid-template-columns: 1fr; gap: 3rem; }
+            .about-visual      { text-align: center; }
+            .skills-grid       { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+            .workflow-inner    { grid-template-columns: 1fr; gap: 3rem; }
+            .portfolio-grid    { grid-template-columns: 1fr; }
+            .footer-inner      { flex-direction: column; text-align: center; }
+        }
+
+        @media (max-width: 520px) {
+            .cert-pillars { gap: 1.2rem; }
+            .p-metrics    { gap: 1rem; }
+            .hero-cta     { flex-direction: column; align-items: center; }
+        }
+    </style>
 </head>
 <body>
-    <header style="position: relative; overflow: hidden;">
-    <video autoplay muted loop style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<header class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
         <source src="Animato.mp4" type="video/mp4">
-        Your browser does not support the video tag.
     </video>
-   <center> <img src="tad.jpeg" alt="Tatenda Alistair Gonzo" style="border-radius: 50%; width: 150px; height: 150px;">
-    <h1 style="color: white; font-size: 2.5em;">The High Stakes of Hollywood</h1>
-    <h2 style="color: #e1f5fe; font-size: 1.5em;">By Tatenda Alistair Gonzo</h2>
-</center> 
-</header>
-    <article style="text-align: center;">
-    <div style="margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
-        <h2 style="color: #03a9f4;">Introduction</h2>
-        <p>In the world of cinema, we often hear about "blockbusters"—films with astronomical production costs that aim to take over the global box office. But as a data analyst, I wanted to go beyond the marketing hype and look at the hard numbers. I recently conducted a comprehensive study of a movie database to determine if spending more money actually results in a bigger payday, or if the industry is chasing a diminishing return.</p>
-        <h3>The Scope of the Study</h3>
-        <p>The foundation of my analysis is a dataset comprising 4,535 movies. To ensure the integrity of my financial insights, I began by cleaning the data and categorizing the films based on their fiscal transparency:</p>
-        <p><strong>Movies with a Budget:</strong> Out of the total dataset, I identified 3,420 movies that provided clear production budget figures. These films formed the core of my financial performance analysis.</p>
-        <p><strong>Movies without a Budget:</strong> I isolated 1,115 movies where the budget was either unrecorded or listed as zero. By separating these during the cleaning process, I was able to prevent skewed averages and ensure that my Return on Investment (ROI) calculations remained accurate.</p>
-        <h3>Why I Focused on Budget vs. Revenue</h3>
-        <p>The decision to focus my research on the relationship between production budgets and global revenue was driven by a fundamental business question: Is spending more a reliable predictor of earning more?</p>
-        <p>In the corporate world of film production, a high budget is often seen as a mark of quality or guaranteed success, but from an analytical perspective, it represents significant financial risk. By analyzing the delta between what it costs to produce a film and what it earns globally, I aimed to identify:</p>
-        <ul style="list-style-type: none; padding: 0;">
-            <li><strong>Profitability Thresholds:</strong> At what point does a massive investment become a liability rather than an asset?</li>
-            <li><strong>Market Efficiency:</strong> Which franchises or genres are the most "efficient"—generating the highest revenue relative to their production costs?</li>
-            <li><strong>Risk Mitigation:</strong> Spotting the "outliers"—those films that spent hundreds of millions but failed to reach their break-even point.</li>
-        </ul>
-        <p>By narrowing my focus to these metrics, I’ve moved beyond simple popularity scores to understand the true economic sustainability of the stories we see on screen.</p>
-    </div>
-    <div style="margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
-        <h2 style="color: #03a9f4;">1. The Big Spenders: Hollywood’s Most Expensive Bets</h2>
-        <p>When we look at the Top Ten Expensive Movies, the sheer scale of investment is staggering. Leading the pack is <strong>Pirates of the Caribbean: On Stranger Tides</strong>, with a massive budget of $380,000,000.</p>
-        <p>Other notable mentions include:</p>
-        <ul style="list-style-type: none; padding: 0;">
-            <li>Avengers: Age of Ultron: $280M</li>
-            <li>Superman Returns: $270M</li>
-            <li>John Carter: $260M</li>
-        </ul>
-        <p>While these films are technical marvels, the data shows that a high budget is a double-edged sword. While Pirates and Avengers performed well, films like John Carter (which only brought in $284M) show how quickly a massive investment can turn into a financial headache when marketing and distribution costs are factored in.</p>
-    </div>
-    <div style="margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
-        <h2 style="color: #03a9f4;">2. The Gold Mines: Where the Real Money Lives</h2>
-        <p>Turning our attention to the 10 Most Revenue-Generating Movies, we see a different list. Interestingly, the most expensive movie (Pirates) isn't at the top of the revenue chart. That honor belongs to:</p>
-        <ul style="list-style-type: none; padding: 0;">
-            <li>Avatar: Generating a mind-blowing $2.78 Billion on a $237M budget.</li>
-            <li>Star Wars: The Force Awakens: $2.06 Billion.</li>
-            <li>The Avengers: $1.51 Billion.</li>
-        </ul>
-    </div>
-    <div style="margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
-        <h2 style="color: #03a9f4;">3. The Verdict: Efficiency vs. Excess</h2>
-        <p>The data reveals a critical insight: Spending more doesn’t always mean earning more. Through my analysis, I found that the "sweet spot" for maximum return on investment often lies in established franchises (like The Avengers or Furious 7) where the brand power does more heavy lifting than the production budget alone. Conversely, original or rebooted IPs like The Lone Ranger (Budget: $255M | Revenue: $89M) serve as a cautionary tale for studios.</p>
-    </div>
-    <div style="margin: 20px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
-        <h2 style="color: #03a9f4;">Final Thoughts</h2>
-        <p>As we look at these figures, it’s clear that data is the secret weapon for modern studios. By analyzing historical performance, budget-to-revenue ratios, and audience popularity scores, we can better predict which "expensive" movies are worth the risk and which are likely to sink.</p>
-        <p>In the film industry, as in data analysis, the story isn't just in the numbers it’s in what the numbers tell us about human behavior and the value of a great story.</p>
-    </div>
-            <p>In the film industry, data analysis wise the story isn't just in the numbers it’s in what the numbers tell us about human behavior and the value of a great story.</p>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-content">
+
+        <!-- SAP Fiori branding bar -->
+        <div class="hero-brandbar">
+            <div class="sap-logo-wrap">
+                <img src="sap-fiori-logo.jpg" alt="SAP Fiori">
+            </div>
         </div>
-    </article>
-    <footer>
-        <a href="#" class="download-btn" onclick="downloadExcel()">Download Excel File</a>
-    </footer>
-    <script>
-        function downloadExcel() {
-            const link = document.createElement('a');
-            link.href = 'Movies_data Project (Tatenda Alistair Gonzo).xlsx'; // Adjust the path accordingly
-            link.download = 'data_analysis_portfolio.xlsx';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-    </script>
+
+        <!-- Profile -->
+        <div class="profile-ring">
+            <img src="tad.jpeg" alt="Tatenda Alistair Gonzo">
+        </div>
+
+        <p class="hero-eyebrow">SAP Fiori Developer &amp; Administrator</p>
+        <h1 class="hero-name">Tatenda Alistair Gonzo</h1>
+        <p class="hero-role">Enterprise UX &nbsp;·&nbsp; Business Technology Platform &nbsp;·&nbsp; Data Analytics</p>
+
+        <div class="cert-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            SAP Certified &mdash; Business Technology Platform
+        </div>
+
+        <div class="hero-cta">
+            <a href="#skills"     class="btn btn-primary">Explore SAP Skills</a>
+            <a href="#portfolio"  class="btn btn-outline">View My Work</a>
+        </div>
+    </div>
+
+    <div class="scroll-cue">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+    </div>
+</header>
+
+<!-- ══════════════════════ CERTIFICATION BANNER ═══════════════════════ -->
+<section class="cert-banner">
+    <div class="cert-inner reveal">
+        <div class="cert-badge">
+            <div class="badge-ring">
+                <div class="badge-core">
+                    <div class="badge-star-icon">&#9733;</div>
+                    <div class="badge-label">SAP<br>CERTIFIED<br>PROFESSIONAL</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cert-details">
+            <p class="cert-kicker">Official SAP Certification</p>
+            <h2>SAP Certified &mdash; <span>Business Technology Platform</span></h2>
+            <p>Holding an official SAP certification in Business Technology Platform as part of the SAP Business Suite — validating deep expertise in SAP's enterprise application ecosystem, cloud-native integration technologies, and BTP platform services. This credential demonstrates the ability to design, build, and administer enterprise-grade Fiori applications at production scale.</p>
+            <div class="cert-pillars">
+                <div class="cert-pillar">
+                    <div class="pillar-val">BTP</div>
+                    <div class="pillar-desc">Business Technology Platform</div>
+                </div>
+                <div class="cert-pillar">
+                    <div class="pillar-val">Suite</div>
+                    <div class="pillar-desc">SAP Business Suite Certified</div>
+                </div>
+                <div class="cert-pillar">
+                    <div class="pillar-val">Fiori</div>
+                    <div class="pillar-desc">Dev &amp; Administration</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════ ABOUT ════════════════════════════════ -->
+<section class="about-section">
+    <div class="about-grid">
+
+        <div class="about-visual reveal">
+            <div class="photo-frame">
+                <img class="main-photo" src="tad.jpeg" alt="Tatenda Alistair Gonzo">
+                <div class="photo-border"></div>
+                <div class="fiori-badge">
+                    <img src="sap-fiori-logo.jpg" alt="SAP Fiori"
+                         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                    <span class="fiori-badge-fallback" style="display:none;">SAP Fiori</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-text reveal">
+            <p class="section-label">About</p>
+            <h2 class="section-heading">Where Data Meets <em>Enterprise Intelligence</em></h2>
+            <p class="section-body">Tatenda Alistair Gonzo is an SAP Fiori Developer and Administrator with a strong analytical foundation. Holding the SAP Certified — Business Technology Platform credential within the SAP Business Suite, Tatenda bridges the gap between raw enterprise data and intuitive, role-based Fiori applications that genuinely transform how people work.</p>
+            <p class="section-body" style="margin-top:1rem;">From crafting SAPUI5 applications in SAP Business Application Studio to configuring Fiori Launchpad catalogs, activating OData services, and building embedded analytics with SAP Analytics Cloud — every engagement is guided by a single principle: the right data, in the right hands, at the right moment.</p>
+            <div class="tag-row">
+                <span class="tag">SAP Fiori</span>
+                <span class="tag">SAPUI5 / OpenUI5</span>
+                <span class="tag">SAP BTP</span>
+                <span class="tag">OData V2 &amp; V4</span>
+                <span class="tag">Analytics Cloud</span>
+                <span class="tag">Enterprise UX</span>
+                <span class="tag">Data Analytics</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ════════════════════════════ SKILLS ═══════════════════════════════ -->
+<section class="skills-section" id="skills">
+    <div class="skills-header reveal">
+        <p class="section-label">Expertise</p>
+        <h2 class="section-heading">SAP Fiori <em>Skill Set</em></h2>
+        <p class="section-body" style="margin:0 auto;">A comprehensive command of SAP Fiori — from front-end development through to backend administration — built on the SAP Business Technology Platform.</p>
+    </div>
+
+    <div class="skills-grid">
+
+        <!-- Development -->
+        <div class="skill-card dev reveal">
+            <div class="skill-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#4da6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                </svg>
+            </div>
+            <h3>Fiori Development</h3>
+            <p class="skill-sub">Front-end SAP application engineering</p>
+            <ul class="skill-list">
+                <li>SAPUI5 &amp; OpenUI5 application development</li>
+                <li>Fiori Elements — List Report, Object Page, Worklist</li>
+                <li>Freestyle SAPUI5 for custom enterprise scenarios</li>
+                <li>Fiori Launchpad integration &amp; shell plugins</li>
+                <li>OData V2 &amp; V4 service consumption</li>
+                <li>SAP Business Application Studio (BAS)</li>
+                <li>Responsive UI for SAP mobile scenarios</li>
+            </ul>
+        </div>
+
+        <!-- Administration -->
+        <div class="skill-card adm reveal">
+            <div class="skill-icon gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#e09020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+                    <path d="M14.83 9.17a4 4 0 0 1 0 5.66M9.17 9.17a4 4 0 0 0 0 5.66"/>
+                </svg>
+            </div>
+            <h3>Fiori Administration</h3>
+            <p class="skill-sub">System configuration &amp; governance</p>
+            <ul class="skill-list">
+                <li>Fiori Launchpad catalog &amp; group configuration</li>
+                <li>Role-based access &amp; PFCG authorizations</li>
+                <li>SAP Gateway &amp; OData service activation</li>
+                <li>Transport management (CTS) for Fiori objects</li>
+                <li>Fiori app activation from SAP Fiori Library</li>
+                <li>ICF node configuration &amp; service activation</li>
+                <li>System aliases &amp; backend connectivity</li>
+            </ul>
+        </div>
+
+        <!-- BTP & Analytics -->
+        <div class="skill-card btp reveal">
+            <div class="skill-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="20" x2="18" y2="10"/>
+                    <line x1="12" y1="20" x2="12" y2="4"/>
+                    <line x1="6"  y1="20" x2="6"  y2="14"/>
+                </svg>
+            </div>
+            <h3>BTP &amp; Data Analytics</h3>
+            <p class="skill-sub">Platform integration &amp; enterprise insights</p>
+            <ul class="skill-list">
+                <li>SAP Business Technology Platform services</li>
+                <li>SAP Analytics Cloud — stories &amp; dashboards</li>
+                <li>Embedded Analytics with CDS views (S/4HANA)</li>
+                <li>SAP HANA &amp; CDS analytical annotations</li>
+                <li>KPI tiles &amp; smart business services in Fiori</li>
+                <li>Integration Suite &amp; API Management fundamentals</li>
+                <li>Statistical analysis &amp; data modelling (Excel, R)</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══════════════════════════ WORKFLOW ═══════════════════════════════ -->
+<section class="workflow-section">
+    <div class="workflow-inner">
+
+        <div class="reveal">
+            <p class="section-label">Workflow Improvement</p>
+            <h2 class="section-heading">Turning Enterprise Data Into <em>Business Action</em></h2>
+            <p class="section-body">SAP Fiori transforms how organisations interact with their SAP landscape — replacing complex transactions with intuitive, role-based applications that surface the right information at the right moment, accelerating decision cycles across every business function.</p>
+
+            <div class="workflow-points">
+                <div class="wf-point">
+                    <div class="wf-num">01</div>
+                    <div class="wf-body">
+                        <h4>Simplified User Experience</h4>
+                        <p>Purpose-built Fiori apps reduce transaction complexity, cutting average task completion time and significantly lowering training overhead for end users.</p>
+                    </div>
+                </div>
+                <div class="wf-point">
+                    <div class="wf-num">02</div>
+                    <div class="wf-body">
+                        <h4>Real-Time Analytics Access</h4>
+                        <p>Embedded KPI tiles and analytical list pages give decision-makers live enterprise metrics directly from the Fiori Launchpad — no separate BI login required.</p>
+                    </div>
+                </div>
+                <div class="wf-point">
+                    <div class="wf-num">03</div>
+                    <div class="wf-body">
+                        <h4>Secure Role-Based Governance</h4>
+                        <p>Precise PFCG role and authorization object configuration ensures every user sees exactly what they need — protecting sensitive data while maximising operational productivity.</p>
+                    </div>
+                </div>
+                <div class="wf-point">
+                    <div class="wf-num">04</div>
+                    <div class="wf-body">
+                        <h4>BTP-Powered Extensibility</h4>
+                        <p>SAP BTP services enable side-by-side extensions and API-driven integrations that evolve with business needs without modifying the core SAP system.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="flow-diagram">
+                <div class="flow-label">SAP Fiori Delivery Pipeline</div>
+
+                <div class="flow-step">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+                        </svg>
+                    </div>
+                    <div class="step-text">
+                        <h5>Requirements &amp; UX Design</h5>
+                        <span>Business process mapping · user journey definition</span>
+                    </div>
+                </div>
+                <div class="flow-arrow">&#8595;</div>
+
+                <div class="flow-step">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <div class="step-text">
+                        <h5>SAPUI5 Development (BAS)</h5>
+                        <span>Fiori Elements or freestyle SAPUI5</span>
+                    </div>
+                </div>
+                <div class="flow-arrow">&#8595;</div>
+
+                <div class="flow-step">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div class="step-text">
+                        <h5>Gateway &amp; OData Configuration</h5>
+                        <span>Service activation · ICF nodes · PFCG roles</span>
+                    </div>
+                </div>
+                <div class="flow-arrow">&#8595;</div>
+
+                <div class="flow-step">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <div class="step-text">
+                        <h5>Launchpad Deployment</h5>
+                        <span>Catalog &amp; group config · transport (CTS)</span>
+                    </div>
+                </div>
+                <div class="flow-arrow">&#8595;</div>
+
+                <div class="flow-step">
+                    <div class="step-icon green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <div class="step-text">
+                        <h5>Analytics &amp; Continuous Improvement</h5>
+                        <span>KPI tiles · embedded analytics · SAC dashboards</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══════════════════════════ PORTFOLIO ══════════════════════════════ -->
+<section class="portfolio-section" id="portfolio">
+    <div class="container">
+        <div class="portfolio-grid">
+
+            <div class="p-card reveal">
+                <div class="card-type">Data Analytics &nbsp;·&nbsp; Film Industry</div>
+                <h3>The High Stakes of Hollywood: Budget vs. Revenue Analysis</h3>
+                <p>A comprehensive study of 4,535 films examining whether production spend reliably predicts global box office return — using rigorous data cleaning, ROI calculations, and statistical profiling to surface true market efficiency insights from raw industry data.</p>
+
+                <div class="p-metrics">
+                    <div class="p-metric">
+                        <div class="m-val">4,535</div>
+                        <div class="m-label">Films Analysed</div>
+                    </div>
+                    <div class="p-metric">
+                        <div class="m-val">$2.78B</div>
+                        <div class="m-label">Peak Revenue (Avatar)</div>
+                    </div>
+                    <div class="p-metric">
+                        <div class="m-val">ROI</div>
+                        <div class="m-label">Core Metric Focus</div>
+                    </div>
+                </div>
+
+                <button class="dl-btn" onclick="downloadExcel()">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Download Dataset (Excel)
+                </button>
+            </div>
+
+            <div class="p-card reveal">
+                <div class="card-type">Key Findings</div>
+                <h3>Data-Driven Insights</h3>
+                <div class="insights">
+                    <div class="insight">
+                        <h5>Spending &ne; Earning</h5>
+                        <p>The most expensive film (Pirates, $380M) does not top revenue charts — Avatar ($237M) achieves 11.7&times; ROI, proving brand strength over raw spend.</p>
+                    </div>
+                    <div class="insight">
+                        <h5>Franchise Power</h5>
+                        <p>Established franchises (Avengers, Furious) consistently outperform original IPs on budget efficiency across the dataset.</p>
+                    </div>
+                    <div class="insight">
+                        <h5>Risk Outliers Identified</h5>
+                        <p>The Lone Ranger: $255M budget vs $89M revenue — a textbook case for data-informed greenlight decisions.</p>
+                    </div>
+                    <div class="insight">
+                        <h5>Data Hygiene Impact</h5>
+                        <p>Separating 1,115 zero-budget records from 3,420 valid entries prevented skewed averages across all ROI calculations.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-name">Tatenda Alistair <span>Gonzo</span></div>
+        <div class="footer-cert">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            SAP Certified &nbsp;&middot;&nbsp; Business Technology Platform &nbsp;&middot;&nbsp; SAP Business Suite
+        </div>
+        <div class="footer-copy">&copy; 2026 Tatenda Alistair Gonzo. All rights reserved.</div>
+    </div>
+</footer>
+
+<script>
+    // Intersection Observer scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+            if (entry.isIntersecting) {
+                const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal:not(.in)'));
+                const delay = siblings.indexOf(entry.target) * 90;
+                setTimeout(() => entry.target.classList.add('in'), Math.max(0, delay));
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Excel download
+    function downloadExcel() {
+        const link = document.createElement('a');
+        link.href = 'Movies_data Project (Tatenda Alistair Gonzo).xlsx';
+        link.download = 'Tatenda_Gonzo_Film_Data_Analysis.xlsx';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // Smooth-scroll anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+        });
+    });
+</script>
+
 </body>
 </html>
